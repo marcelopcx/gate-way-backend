@@ -1,0 +1,53 @@
+meta {
+  name: Register
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/auth/register
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "username": "{{username}}",
+    "password": "{{password}}",
+    "nombre_usuario": "{{nombreUsuario}}"
+  }
+}
+
+vars:pre-request {
+  baseUrl: http://127.0.0.1:8080
+  username: marcelo_pcx
+  password: 210811
+  nombreUsuario: Marcelo Perozo
+}
+
+script:pre-request {
+  // Genera credenciales unicas si no existen variables definidas para la corrida.
+  const ts = Date.now();
+  if (!bru.getVar("username")) {
+    bru.setVar("username", `bru_user_${ts}`);
+  }
+  if (!bru.getVar("password")) {
+    bru.setVar("password", `BruPwd_${ts}`);
+  }
+  if (!bru.getVar("nombreUsuario")) {
+    bru.setVar("nombreUsuario", `Usuario Bruno ${ts}`);
+  }
+  if (!bru.getVar("versionPreferida")) {
+    bru.setVar("versionPreferida", "1");
+  }
+}
+
+tests {
+  test("status 201", function() {
+    expect(res.getStatus()).to.equal(201);
+  });
+}

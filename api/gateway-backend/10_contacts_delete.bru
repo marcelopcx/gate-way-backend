@@ -1,0 +1,21 @@
+meta {
+  name: Delete Contact
+  type: http
+  seq: 10
+}
+
+delete {
+  url: {{baseUrl}}/contacts/{{contactId}}
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{authToken}}
+}
+
+tests {
+  test("status 204", function() {
+    expect(res.getStatus()).to.equal(204);
+  });
+}

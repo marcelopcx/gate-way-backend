@@ -1,0 +1,42 @@
+meta {
+  name: Create Contact
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/contacts
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{authToken}}
+}
+
+body:json {
+  {
+    "nombre": "Taichi",
+    "apellido": "Yagami",
+    "numero": "+58 412-5550101",
+    "apodo": "Lider",
+    "correo": "taichi@digimon.net",
+    "notas": "Portador de Agumon"
+  }
+}
+
+script:post-response {
+  if (res.getStatus() === 201) {
+    const payload = JSON.parse(res.getBody());
+    if (payload.id) {
+      bru.setVar("contactId", `${payload.id}`);
+    }
+  }
+}
+
+tests {
+  test("status 201", function() {
+    expect(res.getStatus()).to.equal(201);
+  });
+}

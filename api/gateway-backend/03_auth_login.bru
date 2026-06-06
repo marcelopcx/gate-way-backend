@@ -1,0 +1,49 @@
+meta {
+  name: Login
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/auth/login
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "username": "{{username}}",
+    "password": "{{password}}"
+  }
+}
+
+vars:pre-request {
+  baseUrl: http://127.0.0.1:8080
+}
+
+script:post-response {
+  if (res.getStatus() === 200) {
+    const payload = JSON.parse(res.getBody());
+    if (payload.token) {
+      bru.setVar("authToken", payload.token);
+    }
+    if (payload.user && payload.user.id) {
+      bru.setVar("userId", `${payload.user.id}`);
+    }
+  }
+}
+
+tests {
+  test("status 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+  
+  test("token presente", function() {
+    const payload = JSON.parse(res.getBody());
+    expect(Boolean(payload.token)).to.equal(true);
+  });
+}

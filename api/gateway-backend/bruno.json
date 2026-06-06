@@ -1,0 +1,10 @@
+{
+  "version": "1",
+  "name": "Gateway Backend",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}
+

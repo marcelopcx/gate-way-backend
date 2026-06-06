@@ -1,0 +1,29 @@
+meta {
+  name: Patch Contact
+  type: http
+  seq: 9
+}
+
+patch {
+  url: {{baseUrl}}/contacts/{{contactId}}
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{authToken}}
+}
+
+body:json {
+  {
+    "apodo": "Lider Crest of Courage",
+    "notas": "Portador de Agumon - actualizado"
+  }
+}
+
+tests {
+  test("status 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+}
